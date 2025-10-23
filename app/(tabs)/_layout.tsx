@@ -1,35 +1,64 @@
+import { StyleSheet, Text, View } from 'react-native'
+import React from 'react'
 import { Tabs } from 'expo-router';
-import React from 'react';
+import { Ionicons } from '@expo/vector-icons';
+import { TouchableOpacity } from 'react-native';
 
-import { HapticTab } from '@/components/haptic-tab';
-import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Colors } from '@/constants/theme';
-import { useColorScheme } from '@/hooks/use-color-scheme';
-
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
-
+const _layout = () => {
   return (
-    <Tabs
+   <Tabs
       screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
-        headerShown: false,
-        tabBarButton: HapticTab,
-      }}>
-      <Tabs.Screen
-        name="index"
-        options={{
+        headerShown: true,
+        headerStyle: { backgroundColor: '#4c79a9ff' },
+    headerTintColor: '#fff',
+        tabBarActiveTintColor: '#c6c6ecff',
+        tabBarInactiveTintColor: 'gray',
+        tabBarStyle: {
+          backgroundColor: '#054a61ff',
+          height: 150,
+          borderTopWidth: 10,
+          borderTopColor: '#c1bef3ff',
+          
+        },
+        tabBarLabelStyle: {
+          fontSize: 13,
+          fontWeight: '600',
+        },
+        
+      }}
+    >
+         <Tabs.Screen 
+        name="index" 
+        options={{ 
           title: 'Home',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
-        }}
+           headerRight: () => (
+            <TouchableOpacity style={{ marginRight: 15 }}>
+              <Ionicons name="notifications-outline" size={25} color="#fff" />
+            </TouchableOpacity>
+          ),
+          
+          tabBarIcon: ({ color, size }) => <Ionicons name="home-outline" size={size} color={color} /> 
+        }} 
       />
-      <Tabs.Screen
-        name="explore"
-        options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
-        }}
+     
+      <Tabs.Screen 
+        name="Profile" 
+        options={{ 
+          title: 'Profile',
+          tabBarIcon: ({ color, size }) => <Ionicons name="person-outline" size={size} color={color} /> 
+        }} 
+      />
+      <Tabs.Screen 
+        name="Search" 
+        options={{ 
+          title: 'Search',
+          tabBarIcon: ({ color, size }) => <Ionicons name="search-outline" size={size} color={color} /> 
+        }} 
       />
     </Tabs>
-  );
+  )
 }
+
+export default _layout
+
+const styles = StyleSheet.create({})
